@@ -33,6 +33,6 @@ jobs:
       - run: npm ci
       - if: matrix.case.install != ''
         run: npm install --no-save ${{ matrix.case.install }}
-      - name: Show the installed jest-worker
-        run: npm ls jest-worker || true
+      - name: Show where jest-worker was installed from
+        run: node -p "require('./node_modules/.package-lock.json').packages['node_modules/jest-worker'].resolved"
       - run: npm run ${{ matrix.case.script }}
