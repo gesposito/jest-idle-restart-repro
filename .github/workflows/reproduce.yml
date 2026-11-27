@@ -1,0 +1,38 @@
+name: Reproduce
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  run:
+    name: ${{ matrix.case.name }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        case:
+          - name: Jest 30.5.2 with workerIdleMemoryLimit
+            script: test
+            install: ''
+          - name: Jest 30.5.2 without workerIdleMemoryLimit
+            script: test:control
+            install: ''
+          - name: jestjs/jest#16581 with workerIdleMemoryLimit
+            script: test
+            install: https://pkg.pr.new/jest@16581
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - if: matrix.case.install != ''
+        run: npm install --no-save ${{ matrix.case.install }}
+      - name: Show the installed jest-worker
+        run: npm ls jest-worker || true
+      - run: npm run ${{ matrix.case.script }}

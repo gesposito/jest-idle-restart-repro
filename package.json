@@ -1,0 +1,11 @@
+{
+  "name": "jest-idle-restart-repro",
+  "private": true,
+  "scripts": {
+    "test": "node check.js",
+    "test:control": "node check.js --config jest.control.config.js"
+  },
+  "devDependencies": {
+    "jest": "30.5.2"
+  }
+}
